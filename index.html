@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M.Krupp - Desenvolvimento de Estruturas Digitais de Alta Conversão. Escolha o plano ideal para escalar o seu negócio com páginas mobile-first, seguras e focadas em vendas.">
+    <title>M.Krupp | Estruturas Digitais de Alta Conversão</title>
+    
+    <!-- Fontes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores e Temas - Padrão Moderno SaaS */
+        :root {
+            /* Tema Claro */
+            --bg-principal: #F8FAFC; 
+            --bg-card: #FFFFFF;
+            --texto-principal: #0F172A;
+            --texto-secundario: #475569;
+            --cta-cor: #2563EB; 
+            --cta-hover: #1D4ED8;
+            --cta-texto: #FFFFFF;
+            --borda: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.05);
+            --shadow-hover: rgba(37, 99, 235, 0.15);
+            --destaque-borda: #6366F1;
+            --garantia-bg: #EFF6FF;
+            --garantia-texto: #1E3A8A;
+            --hero-bg: #0F172A; 
+            --hero-texto: #F8FAFC;
+            
+            /* Cores dos Ícones das Funcionalidades */
+            --icon-bg-start: rgba(37, 99, 235, 0.1);
+            --icon-bg-pro: rgba(99, 102, 241, 0.1);
+            --icon-bg-premium: rgba(16, 185, 129, 0.1);
+        }
+
+        [data-theme="dark"] {
+            /* Tema Escuro */
+            --bg-principal: #0B0F19; 
+            --bg-card: #111827;
+            --texto-principal: #F1F5F9;
+            --texto-secundario: #94A3B8;
+            --cta-cor: #3B82F6; 
+            --cta-hover: #2563EB;
+            --cta-texto: #FFFFFF;
+            --borda: #1E293B;
+            --shadow: rgba(0, 0, 0, 0.4);
+            --shadow-hover: rgba(59, 130, 246, 0.25);
+            --destaque-borda: #818CF8; 
+            --garantia-bg: #172554;
+            --garantia-texto: #60A5FA;
+            --hero-bg: #0B0F19;
+            --hero-texto: #F8FAFC;
+            
+            --icon-bg-start: rgba(59, 130, 246, 0.2);
+            --icon-bg-pro: rgba(129, 140, 248, 0.2);
+            --icon-bg-premium: rgba(52, 211, 153, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Oculta visualmente elementos que são apenas para leitores de tela */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-heading, .price {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--borda);
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        /* Botão Tema */
+        .theme-toggle {
+            background: var(--bg-principal);
+            border: 1px solid var(--borda);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            color: var(--texto-principal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 1px 2px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-1px);
+        }
+
+        #themeIcon {
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .animate-theme {
+            animation: theme-spin 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes theme-spin {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(0.5) rotate(180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--hero-bg);
+            color: var(--hero-texto);
+            padding: 7rem 1.5rem 8rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 80vw;
+            max-width: 800px;
+            max-height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #94A3B8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Benefícios */
+        .benefits {
+            max-width: 1200px;
+            margin: -3rem auto 4rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefit-card {
+            background: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px var(--shadow);
+            text-align: center;
+            border: 1px solid var(--borda);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--texto-principal);
+            letter-spacing: -0.01em;
+        }
+
+        .benefit-card p {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+        }
+
+        /* Grid de Planos */
+        .pricing-section {
+            padding: 2rem 1.5rem 6rem 1.5rem;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--texto-secundario);
+            margin-bottom: 3.5rem;
+            font-size: 1.05rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+                align-items: stretch;
+            }
+        }
+
+        /* Card de Plano */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            box-shadow: 0 20px 25px -5px var(--shadow), 0 8px 10px -6px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card.destaque {
+            border: 2px solid var(--destaque-borda);
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px -12px var(--shadow-hover);
+        }
+
+        /* Badges customizadas */
+        .badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .badge-start {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+        }
+
+        .badge-pro {
+            background-color: #6366F1;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .badge-premium {
+            background-color: #10B981;
+            color: #FFFFFF;
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--texto-principal);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card-target {
+            font-size: 0.9rem;
+            color: var(--texto-secundario);
+            min-height: 45px;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-top: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--texto-principal);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: baseline;
+            gap: 0.2rem;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--texto-secundario);
+        }
+
+        .price-details {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .price-details strong {
+            color: #10B981;
+        }
+
+        [data-theme="dark"] .price-details strong {
+            color: #34D399;
+        }
+
+        /* Lista de Benefícios */
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+            flex-grow: 1;
+            padding-top: 2rem;
+            border-top: 1px solid var(--borda);
+        }
+
+        .features-list li {
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            line-height: 1.4;
+            color: var(--texto-secundario);
+        }
+
+        .feature-icon-wrapper {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .card-start .feature-icon-wrapper { background-color: var(--icon-bg-start); }
+        .card-pro .feature-icon-wrapper { background-color: var(--icon-bg-pro); }
+        .card-premium .feature-icon-wrapper { background-color: var(--icon-bg-premium); }
+
+        /* Caixa de Garantia */
+        .garantia-box {
+            background-color: var(--garantia-bg);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--texto-principal);
+            border: 1px solid transparent;
+        }
+
+        [data-theme="dark"] .garantia-box {
+            border-color: rgba(255,255,255,0.05);
+        }
+
+        .garantia-box .icon {
+            font-size: 1.5rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .garantia-box strong {
+            color: var(--garantia-texto);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Botões de Ação */
+        .cta-container {
+            margin-top: auto;
+        }
+
+        .cta-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            color: var(--cta-texto);
+            text-decoration: none;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px -1px var(--shadow-hover);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            animation: pulse-start 3s infinite;
+        }
+        .btn-start:hover {
+            background: linear-gradient(135deg, #1D4ED8 0%, #1740B0 100%);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-pro {
+            background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+            animation: pulse-pro 3s infinite;
+        }
+        .btn-pro:hover {
+            background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            animation: pulse-premium 3s infinite;
+        }
+        .btn-premium:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        @keyframes pulse-start {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        @keyframes pulse-pro {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+
+        @keyframes pulse-premium {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            color: white;
+            animation: none; 
+        }
+
+        .cta-button svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        .seguranca-nota {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--texto-secundario);
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-weight: 500;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto 6rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--borda);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--texto-principal);
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 0;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
+            margin-top: 0;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            margin-top: 1rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: var(--cta-cor);
+        }
+
+        .faq-icon {
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 1.5rem;
+            border-top: 1px solid var(--borda);
+            background-color: var(--bg-card);
+        }
+
+        .footer-logo {
+            height: 40px;
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        footer p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho (Otimizado para Leitura) -->
+    <header role="banner">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#" aria-label="Ir para o início da página M.Krupp">
+                    <img src="https://i.ibb.co/5WzXQ58y/icon-512-1.png" alt="Logótipo M.Krupp" id="headerLogo">
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Alternar entre modo escuro e claro" aria-pressed="false">
+                    <span id="themeIcon" aria-hidden="true">🌙</span> <span id="themeText">Modo Escuro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        <!-- Seção Hero Moderna -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <h1 id="hero-heading">Estruturas Digitais de <br><span class="text-gradient">Alta Conversão</span></h1>
+                <p>Desenvolvemos ecossistemas adaptados para dispositivos móveis com o mais rigoroso padrão de excelência do mercado. A tecnologia exata que o seu negócio precisa para escalar.</p>
+            </div>
+        </section>
+
+        <!-- Benefícios / Autoridade -->
+        <section class="benefits" aria-label="Benefícios principais do serviço">
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">📱</div>
+                <h3>Telemóvel First</h3>
+                <p>Design inteiramente otimizado para ecrãs móveis, onde mais de 80% das interações acontecem.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">⚡</div>
+                <h3>Foco em Conversão</h3>
+                <p>Estruturas fluidas e interações pensadas para guiar o cliente até ao clique de compra de forma natural.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon" aria-hidden="true">🔒</div>
+                <h3>Segurança Máxima</h3>
+                <p>Ambiente totalmente criptografado com certificado SSL ativo, estabelecendo confiança imediata.</p>
+            </div>
+        </section>
+
+        <!-- Tabela de Preços -->
+        <section class="pricing-section" id="planos" aria-labelledby="planos-heading">
+            <h2 class="section-title" id="planos-heading">Escolha a escala ideal</h2>
+            <p class="section-subtitle">Parcelamento disponível em todos os planos. <br><small>*O valor final já inclui R$ 40 destinados à compra do domínio próprio do cliente.</small></p>
+            
+            <div class="pricing-grid">
+                
+                <!-- MODO START -->
+                <div class="card card-start">
+                    <div class="badge badge-start" aria-label="Etiqueta: Eficiente">Eficiente</div>
+                    <div class="card-header">
+                        <h3 class="card-title">Modo Start</h3>
+                        <p class="card-target">Para negócios com produtos específicos ou fechamento direto no direct.</p>
+                        <div class="price" aria-label="Preço: Quinhentos e quarenta reais">
+                            <span class="price-currency" aria-hidden="true">R$</span>540
+                        </div>
+                        <div class="price-details"><strong>Parcelamento disponível</strong> | *Inclui R$ 40 do domínio</div>
+                    </div>
+                    
+                    <div class="garantia-box">
+                        <div class="icon" aria-hidden="true">🤝</div>
+                        <div>
+                            <strong>3 dias de garantia</strong> 
+                            Solicite melhorias sem custo extra no período. Após a garantia, será cobrada uma taxa de R$ 150 por alteração pós-entrega.
+                        </div>
+                    </div>
+
+                    <ul class="features-list" aria-label="Funcionalidades do Modo Start">
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛍️</span> <span>Até 5 produtos ou serviços com imagens explicativas.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">⚡</span> <span>Até 7 botões de ação dinâmicos.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌍</span> <span>Mapa interativo de localização.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛡️</span> <span>Certificado SSL ou TLS na hospedagem, garantindo segurança e autoridade.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌗</span> <span>Botão integrado de modos escuro e claro.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📱</span> <span>Canais integrados: WhatsApp, Instagram e LinkedIn.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌐</span> <span>Configuração de domínio próprio profissional (Incluso).</span></li>
+                    </ul>
+
+                    <div class="cta-container">
+                        <a href="https://mpago.la/2UQ9Ju3" class="cta-button btn-start" target="_blank" rel="noopener noreferrer" aria-label="Ativar Modo Start de forma segura via Mercado Pago">
+                            Ativar Modo Start
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                        <div class="seguranca-nota"><span aria-hidden="true">🔒</span> Pagamento em até 12x via Mercado Pago</div>
+                    </div>
+                </div>
+
+                <!-- MODO PRO -->
+                <div class="card card-pro destaque">
+                    <div class="badge badge-pro" aria-label="Etiqueta: Mais Escolhido">Mais Escolhido</div>
+                    <div class="card-header">
+                        <h3 class="card-title">Modo Pró</h3>
+                        <p class="card-target">Para empresas e profissionais com um portfólio maior de produtos e serviços.</p>
+                        <div class="price" aria-label="Preço: Mil e quarenta reais">
+                            <span class="price-currency" aria-hidden="true">R$</span>1.040
+                        </div>
+                        <div class="price-details"><strong>Parcelamento disponível</strong> | *Inclui R$ 40 do domínio</div>
+                    </div>
+                    
+                    <div class="garantia-box">
+                        <div class="icon" aria-hidden="true">🤝</div>
+                        <div>
+                            <strong>7 dias de garantia</strong> 
+                            Tempo estendido para ajustar informações sem custo extra. Após a garantia, será cobrada uma taxa de R$ 150 por alteração pós-entrega.
+                        </div>
+                    </div>
+
+                    <ul class="features-list" aria-label="Funcionalidades do Modo Pró">
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛍️</span> <span style="font-weight: 500; color: var(--texto-principal);">Até 12 produtos ou serviços com imagens explicativas.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">⚡</span> <span style="font-weight: 500; color: var(--texto-principal);">Até 17 botões de ação dinâmicos.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🔍</span> <span style="font-weight: 500; color: var(--texto-principal);">Barra de pesquisa integrada.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌍</span> <span>Mapa interativo de localização.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🎨</span> <span>Criação de logotipo personalizado, de forma opcional.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛡️</span> <span>Certificado SSL ou TLS na hospedagem, garantindo segurança e autoridade.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌗</span> <span>Botão integrado de modos escuro e claro.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📱</span> <span>Conexão direta com todas as redes sociais.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📥</span> <span>Disponibilização de download de ficheiro.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📲</span> <span>PWA, permitindo instalar a página como app no telemóvel.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🎬</span> <span>Animações visuais premium opcionais.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌐</span> <span>Configuração de domínio próprio profissional (Incluso).</span></li>
+                    </ul>
+
+                    <div class="cta-container">
+                        <a href="https://mpago.la/2xamQYV" class="cta-button btn-pro" target="_blank" rel="noopener noreferrer" aria-label="Ativar Modo Pró de forma segura via Mercado Pago">
+                            Ativar Modo Pró
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                        <div class="seguranca-nota"><span aria-hidden="true">🔒</span> Pagamento em até 12x via Mercado Pago</div>
+                    </div>
+                </div>
+
+                <!-- MODO PREMIUM -->
+                <div class="card card-premium">
+                    <div class="badge badge-premium" aria-label="Etiqueta: Elite">Elite</div>
+                    <div class="card-header">
+                        <h3 class="card-title">Modo Premium</h3>
+                        <p class="card-target">A estrutura mais robusta e completa, ideal para clínicas, escritórios e alto padrão.</p>
+                        <div class="price" aria-label="Preço: Dois mil e quarenta reais">
+                            <span class="price-currency" aria-hidden="true">R$</span>2.040
+                        </div>
+                        <div class="price-details"><strong>Parcelamento disponível</strong> | *Inclui R$ 40 do domínio</div>
+                    </div>
+                    
+                    <div class="garantia-box">
+                        <div class="icon" aria-hidden="true">🤝</div>
+                        <div>
+                            <strong>12 dias de garantia</strong> 
+                            Proteção prolongada para mudanças ilimitadas no período estabelecido. Após a garantia, será cobrada uma taxa de R$ 150 por alteração pós-entrega.
+                        </div>
+                    </div>
+
+                    <ul class="features-list" aria-label="Funcionalidades do Modo Premium">
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛍️</span> <span>Até 20 produtos ou serviços com imagens explicativas.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">⚡</span> <span>Até 20 botões de ação dinâmicos.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🔍</span> <span>Barra de pesquisa integrada.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌍</span> <span>Mapa interativo de localização.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🎨</span> <span>Criação de logotipo personalizado, de forma opcional.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🛡️</span> <span>Certificado SSL ou TLS, garantindo segurança e autoridade.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌗</span> <span>Botão integrado de modos escuro e claro.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📱</span> <span>Todas as redes sociais conectadas.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📥</span> <span>Disponibilização de download de ficheiro.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🎬</span> <span>Animações visuais premium opcionais.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📲</span> <span>PWA, permitindo instalar a página como app no telemóvel.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">📅</span> <span style="font-weight: 500; color: var(--texto-principal);">Agendamento de consultas diretas com agenda atualizável.</span></li>
+                        <li><span class="feature-icon-wrapper" aria-hidden="true">🌐</span> <span>Configuração de domínio próprio profissional (Incluso).</span></li>
+                    </ul>
+
+                    <div class="cta-container">
+                        <a href="https://mpago.la/1QPFECn" class="cta-button btn-premium" target="_blank" rel="noopener noreferrer" aria-label="Ativar Modo Premium de forma segura via Mercado Pago">
+                            Ativar Modo Premium
+                            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                        <div class="seguranca-nota"><span aria-hidden="true">🔒</span> Pagamento em até 12x via Mercado Pago</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Perguntas Frequentes -->
+        <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+            <h2 class="section-title" id="faq-heading">Perguntas Frequentes</h2>
+            
+            <!-- Usando botões nativos para acessibilidade e leitores de tela -->
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>Como funciona o pagamento via Mercado Pago?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region" aria-hidden="true">
+                    O Mercado Pago é uma das plataformas de pagamento mais seguras da América Latina. O seu pagamento é totalmente criptografado, garantindo total segurança na transação, com a possibilidade de parcelamento facilitado no cartão de crédito.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>O que é a tecnologia PWA incluída no Pró e Premium?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region" aria-hidden="true">
+                    O PWA, ou Progressive Web App, permite que o seu cliente instale sua página diretamente no telemóvel dele como se fosse uma aplicação nativa, salvando um ícone no ecrã principal para facilitar futuros acessos sem ocupar espaço de armazenamento no aparelho.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>Como funciona a garantia pós-entrega e alterações posteriores?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" role="region" aria-hidden="true">
+                    Imediatamente após a entrega final de seu projeto, iniciamos o período estipulado de garantia (3, 7 ou 12 dias) do seu plano selecionado. Nesse período, você tem total autonomia para nos acionar e solicitar ajustes de textos, troca de imagens, remoção ou adição de novas informações sem custos extras. <strong>Após o término desse período de garantia, qualquer solicitação posterior de alteração ou atualização terá uma taxa fixa de R$ 150 por pedido.</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer role="contentinfo">
+        <img src="https://i.ibb.co/5WzXQ58y/icon-512-1.png" alt="Logótipo M.Krupp no rodapé" class="footer-logo">
+        <p>&copy; 2026 M.Krupp. Todos os direitos reservados.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Criação de Estruturas Digitais de Alta Performance.</p>
+    </footer>
+
+    <!-- Scripts de Funcionalidade -->
+    <script>
+        // Lógica do Modo Escuro / Claro com Animação e Acessibilidade (ARIA)
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const themeBtn = document.getElementById('themeToggle');
+            const themeText = document.getElementById('themeText');
+            
+            themeIcon.classList.remove('animate-theme');
+            void themeIcon.offsetWidth; 
+            themeIcon.classList.add('animate-theme');
+            
+            setTimeout(() => {
+                if (body.getAttribute('data-theme') === 'dark') {
+                    body.removeAttribute('data-theme');
+                    themeIcon.textContent = '🌙';
+                    themeText.textContent = 'Modo Escuro';
+                    themeBtn.setAttribute('aria-pressed', 'false');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    themeIcon.textContent = '☀️';
+                    themeText.textContent = 'Modo Claro';
+                    themeBtn.setAttribute('aria-pressed', 'true');
+                    localStorage.setItem('theme', 'dark');
+                }
+            }, 250);
+        }
+
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.body.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = '☀️';
+                document.getElementById('themeText').textContent = 'Modo Claro';
+                document.getElementById('themeToggle').setAttribute('aria-pressed', 'true');
+            }
+        };
+
+        // Acordeão do FAQ otimizado para Leitores de Tela (ARIA)
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const answer = item.querySelector('.faq-answer');
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+            // Fecha todos os outros
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    const otherBtn = otherItem.querySelector('.faq-question');
+                    const otherAns = otherItem.querySelector('.faq-answer');
+                    otherBtn.setAttribute('aria-expanded', 'false');
+                    otherAns.setAttribute('aria-hidden', 'true');
+                    otherItem.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+
+            // Alterna o estado do item atual
+            if (!isExpanded) {
+                item.classList.add('active');
+                button.setAttribute('aria-expanded', 'true');
+                answer.setAttribute('aria-hidden', 'false');
+                button.querySelector('.faq-icon').textContent = '×';
+                button.querySelector('.faq-icon').style.transform = 'rotate(90deg)';
+            } else {
+                item.classList.remove('active');
+                button.setAttribute('aria-expanded', 'false');
+                answer.setAttribute('aria-hidden', 'true');
+                button.querySelector('.faq-icon').textContent = '+';
+                button.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
